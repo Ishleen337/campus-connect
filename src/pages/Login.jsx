@@ -24,8 +24,12 @@ export default function Login() {
   }
 
   return (
-    <main className='container'>
-      <h1>Login</h1>
+    <main className='container container--narrow'>
+      <div className='page-header page-header--center'>
+        <span className='page-eyebrow'>Welcome Back</span>
+        <h1>Login</h1>
+        <p className='muted'>Sign in to RSVP and manage your events.</p>
+      </div>
       <form className='form' onSubmit={handleSubmit}>
         <label>Email
           <input type='email' value={email} onChange={(e) => setEmail(e.target.value)} />
@@ -35,7 +39,7 @@ export default function Login() {
         </label>
         {error && <p role='alert' className='error'>{error}</p>}
         <button type='submit' disabled={saving}>{saving ? 'Logging in...' : 'Login'}</button>
-        <p>New here? <Link to='/register'>Create an account</Link></p>
+        <p className='form-footer'>New here? <Link to='/register'>Create an account</Link></p>
       </form>
     </main>
   );

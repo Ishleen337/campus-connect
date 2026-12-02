@@ -29,12 +29,12 @@ export default function EventDetails() {
     }
   }
 
-  if (loading) return <main className='container'><p>Loading...</p></main>;
-  if (error) return <main className='container'><p role='alert' className='error'>{error}</p></main>;
+  if (loading) return <main className='container container--medium'><p className='muted'>Loading...</p></main>;
+  if (error) return <main className='container container--medium'><p role='alert' className='error'>{error}</p></main>;
 
   return (
-    <main className='container'>
-      <Link to='/'>Back to events</Link>
+    <main className='container container--medium'>
+      <Link to='/' className='back-link'>&larr; Back to events</Link>
       <article className='card details'>
         <span className='badge'>{event.category}</span>
         <h1>{event.title}</h1>
@@ -42,7 +42,7 @@ export default function EventDetails() {
         <p>Date: {event.date}</p>
         <p>Seats: {event.registered} of {event.seats} taken</p>
         {user && user.role === 'admin' && (
-          <button onClick={handleDelete}>Delete event</button>
+          <button className='btn-danger' onClick={handleDelete}>Delete event</button>
         )}
       </article>
     </main>

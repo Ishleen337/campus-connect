@@ -51,8 +51,12 @@ export default function CreateEvent() {
   }
 
   return (
-    <main className='container'>
-      <h1>Create Event</h1>
+    <main className='container container--medium'>
+      <div className='page-header page-header--center'>
+        <span className='page-eyebrow'>Admin</span>
+        <h1>Create Event</h1>
+        <p className='muted'>Publish a new event to CampusConnect.</p>
+      </div>
 
       <form className='form' onSubmit={handleSubmit}>
         <label>

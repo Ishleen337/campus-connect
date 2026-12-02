@@ -16,7 +16,7 @@ export default function EventCard({ event, isRegistered, onToggle }) {
           {isRegistered ? 'Cancel RSVP' : 'RSVP'}
         </button>
       ) : (
-        <Link to='/login'>Login to RSVP</Link>
+        <Link to='/login' className='card-link'>Login to RSVP &rarr;</Link>
       )}
     </article>
   );

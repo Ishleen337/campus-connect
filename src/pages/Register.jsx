@@ -25,8 +25,12 @@ export default function Register() {
   }
 
   return (
-    <main className='container'>
-      <h1>Create account</h1>
+    <main className='container container--narrow'>
+      <div className='page-header page-header--center'>
+        <span className='page-eyebrow'>Join CampusConnect</span>
+        <h1>Create account</h1>
+        <p className='muted'>Create a student account in seconds.</p>
+      </div>
       <form className='form' onSubmit={handleSubmit}>
         <label>Name
           <input value={name} onChange={(e) => setName(e.target.value)} />
@@ -39,7 +43,7 @@ export default function Register() {
         </label>
         {error && <p role='alert' className='error'>{error}</p>}
         <button type='submit' disabled={saving}>{saving ? 'Creating...' : 'Register'}</button>
-        <p>Already have an account? <Link to='/login'>Login</Link></p>
+        <p className='form-footer'>Already have an account? <Link to='/login'>Login</Link></p>
       </form>
     </main>
   );

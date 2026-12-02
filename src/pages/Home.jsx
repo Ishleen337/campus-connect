@@ -58,12 +58,16 @@ export default function Home() {
   );
 
   if (loading) {
-    return <main className='container'><p>Loading events...</p></main>;
+    return (
+      <main className='container container--narrow'>
+        <p className='muted'>Loading events...</p>
+      </main>
+    );
   }
 
   if (error) {
     return (
-      <main className='container'>
+      <main className='container container--narrow'>
         <p role='alert' className='error'>Could not load events: {error}</p>
       </main>
     );
@@ -71,8 +75,11 @@ export default function Home() {
 
   return (
     <main className='container'>
-      <h1>CampusConnect</h1>
-      <p className='muted'>Discover and RSVP to campus events</p>
+      <div className='page-header'>
+        <span className='page-eyebrow'>Campus Events</span>
+        <h1>CampusConnect</h1>
+        <p className='muted'>Discover and RSVP to campus events</p>
+      </div>
 
       <section className='stats'>
         <StatCard label='Total events' value={events.length} />
@@ -88,7 +95,7 @@ export default function Home() {
           onChange={(e) => setSearch(e.target.value)}
           aria-label='Search events'
         />
-        <div>
+        <div className='chips'>
           {categories.map((c) => (
             <button
               key={c}
@@ -102,7 +109,7 @@ export default function Home() {
       </section>
 
       {filtered.length === 0 ? (
-        <p>No events found.</p>
+        <p className='muted'>No events found.</p>
       ) : (
         <section className='grid'>
           {filtered.map((e) => (
